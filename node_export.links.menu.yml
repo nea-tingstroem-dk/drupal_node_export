@@ -1,0 +1,10 @@
+node_export.import:
+  title: 'Node Export - Import'
+  parent: system.admin_content  
+  description: 'Import the Node'
+  route_name: node_export.import
+node_export.export:
+  title: 'Node Export - Export'
+  parent: system.admin_content  
+  description: 'Export the Node'
+  route_name: node_export.export_content_type
