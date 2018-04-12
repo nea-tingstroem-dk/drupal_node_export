@@ -39,7 +39,9 @@ class NodeExportForm extends FormBase {
     $result=array();
     $count=0;
     foreach ($node as $key=>$value) {
-      $result[$count][$key]=$node->get($key)->getValue()[0];
+      if(!empty($node->get($key)->getValue()[0])) {
+        $result[$count][$key]=$node->get($key)->getValue()[0];
+      }
     }
 
     $json=json_encode($result);
