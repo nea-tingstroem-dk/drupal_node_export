@@ -64,6 +64,16 @@ class NodeExportForm extends FormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
-    drupal_set_message(t('Node has been expoted'));
+    $nid = $form_state->getValue('nid');
+    $data = $form_state->getValue('export_code');
+    $filename = sprintf('node_%s.json', $nid);
+    header('Content-Type: application/octet-stream');
+    header('Content-Disposition: attachment; filename='.basename($filename));
+    header('Expires: 0');
+    header('Cache-Control: must-revalidate');
+    header('Pragma: public');
+    header('Content-Length: ' . filesize($filename));
+    print($data);
+    exit;
   }
 }
