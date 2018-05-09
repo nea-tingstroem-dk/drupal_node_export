@@ -74,7 +74,7 @@ class NodeExportForm extends FormBase {
     header('Expires: 0');
     header('Cache-Control: must-revalidate');
     header('Pragma: public');
-    header('Content-Length: ' . filesize($filename));
+    header('Content-Length: ' . strlen($data));
     print($data);
     exit;
   }
