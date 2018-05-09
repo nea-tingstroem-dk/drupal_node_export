@@ -35,7 +35,7 @@ class NodeExportForm extends FormBase {
     // Reads the Node id from URL
     $nid = \Drupal::routeMatch()->getParameter('node');
     // Load the node
-    $node = \Drupal\node\Entity\Node::load($nid);
+    $node = Node::load($nid);
     $result=array();
     $count=0;
     foreach ($node as $key=>$value) {
