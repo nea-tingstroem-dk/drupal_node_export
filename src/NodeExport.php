@@ -1,26 +1,30 @@
 <?php
-/**
- * @file
- * Contains \Drupal\node_export\nodeExport
- */
-
-namespace Drupal\node_export;
 
 use Drupal\node\Entity\Node;
+
+namespace Drupal\node_export;
 
 /**
  * Provides a Node Export function.
  */
 class NodeExport {
-  public static function nodeExport ($nid, &$context){
+
+  /**
+   *
+   */
+  public static function nodeExport($nid, &$context) {
     $message = 'Exporting Nodes...';
-    $results = array();
+    $results = [];
     // Loads a node of given id.
-    $node = \Drupal\node\Entity\Node::load($nid);
-    $context['results'][] = $node; 
+    $node = Node::load($nid);
+    $context['results'][] = $node;
     $context['message'] = $message;
   }
-  function nodeExportFinishedCallback($success, $results, $operations){
+
+  /**
+   *
+   */
+  public function nodeExportFinishedCallback($success, $results, $operations) {
     // The 'success' parameter means no fatal PHP errors were detected. All
     // other error management should be handled using 'results'.
     if ($success) {
@@ -31,24 +35,21 @@ class NodeExport {
     }
     else {
       $message = t('Finished with an error.');
-    }  
-    $json=json_encode($results);
-    $result=array();
-    $count=0;
+    }
+    $json = json_encode($results);
+    $result = [];
+    $count = 0;
     foreach ($results as $node) {
-      foreach ($node as $key=>$value) {
-        $result[$count][$key]=$node->get($key)->getValue()[0];
+      foreach ($node as $key => $value) {
+        $result[$count][$key] = $node->get($key)->getValue()[0];
       }
       $count++;
-    }    
-    $json=json_encode($result);
-    $_SESSION['json']=$json;
+    }
+    $json = json_encode($result);
+    $_SESSION['json'] = $json;
     // Download the node string as json file.
-    header('Content-type: application/json');
-    header('Content-Disposition: attachment;filename="node_string.json"');
-    header('Pragma: no-cache');
-    print_r($json);
-    // This part has to be sorted.redirect call after batch completion is printed in the json file.
-    die(); 
-  }  
+    // Saving export code as json file in your public directory.
+    $file = file_save_data($json, "public://node.json", FILE_EXISTS_REPLACE);
+  }
+
 }

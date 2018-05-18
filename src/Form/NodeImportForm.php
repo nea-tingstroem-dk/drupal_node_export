@@ -1,22 +1,10 @@
 <?php
-/**
- * @file
- * Contains \Drupal\node_export\Form\NodeImportForm
- */
 
 namespace Drupal\node_Export\Form;
 
-use Drupal\node\Plugin\views\argument_default;
-use Drupal\Core\Database\Database;
+use Drupal\taxonomy\Entity\Term;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\node\Entity\Node;
-use Drupal\Core\Entity;
-use Drupal\Core\Access\AccessibleInterface;
-use Drupal\Core\Cache\CacheableDependencyInterface;
-use Drupal\Core\Entity\ContentEntityBase;
-use Drupal\Core\Entity\ContentEntityInterface;
-use Drupal\Core\Entity\EntityInterface;
 
 /**
  * Provides a Node Import form.
@@ -44,6 +32,7 @@ class NodeImportForm extends FormBase {
       '#rows' => 15,
       '#description' => t('Paste the code of a node export here.'),
       '#wysiwyg' => FALSE,
+      '#required' => TRUE,
     ];
     $form['actions'] = ['#type' => 'actions'];
     $form['actions']['submit'] = [
@@ -56,7 +45,6 @@ class NodeImportForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-
   public function validateForm(array &$form, FormStateInterface $form_state) {
     // Loads all the content types in the drupal site.
     $contentTypes = \Drupal::service('entity.manager')
@@ -93,6 +81,22 @@ class NodeImportForm extends FormBase {
       'finished' => '\Drupal\node_export\NodeImport::nodeImportFinishedCallback',
     ];
     foreach ($nodes as $node) {
+      foreach ($node['field_tags'] as $key => $value) {
+        $properties['name'] = $value;
+        $terms = \Drupal::entityManager()->getStorage('taxonomy_term')->loadByProperties($properties);
+        if (!empty($terms)) {
+          $tids[] = ['target_id' => array_keys($terms)[0]];
+        }
+        else {
+          $new_term = Term::create([
+            'vid' => 'tags',
+            'name' => $value,
+          ]);
+          $new_term->save();
+          $tids[] = ['target_id' => $new_term->get('tid')->getValue()[0]['value']];
+        }
+      }
+      $node['field_tags'] = $tids;
       $batch['operations'][] = [
         '\Drupal\node_export\NodeImport::nodeImport',
         [$node],
@@ -101,4 +105,5 @@ class NodeImportForm extends FormBase {
     batch_set($batch);
     drupal_set_message(t('Node has been imported succesfully.'));
   }
+
 }
