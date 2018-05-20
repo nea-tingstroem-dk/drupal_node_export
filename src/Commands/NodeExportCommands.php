@@ -19,7 +19,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 class NodeExportCommands extends DrushCommands {
 
   /**
-   * @var \Drupal\Core\Entity\EntityTypeManagerInterface $manager
+   * @var \Drupal\Core\Entity\EntityTypeManagerInterface
    */
   protected $entityTypeManager;
 
@@ -33,7 +33,6 @@ class NodeExportCommands extends DrushCommands {
     parent::__construct();
     $this->entityTypeManager = $entity_manager->getStorage('node');
   }
-
 
   /**
    * Export nodes.
