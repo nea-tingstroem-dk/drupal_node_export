@@ -91,22 +91,6 @@ class NodeImportForm extends FormBase {
       'finished' => '\Drupal\node_export\NodeImport::nodeImportFinishedCallback',
     ];
     foreach ($nodes as $node) {
-      foreach ($node['field_tags'] as $key => $value) {
-        $properties['name'] = $value;
-        $terms = \Drupal::entityManager()->getStorage('taxonomy_term')->loadByProperties($properties);
-        if (!empty($terms)) {
-          $tids[] = ['target_id' => array_keys($terms)[0]];
-        }
-        else {
-          $new_term = Term::create([
-            'vid' => 'tags',
-            'name' => $value,
-          ]);
-          $new_term->save();
-          $tids[] = ['target_id' => $new_term->get('tid')->getValue()[0]['value']];
-        }
-      }
-      $node['field_tags'] = $tids;
       $batch['operations'][] = [
         '\Drupal\node_export\NodeImport::nodeImport',
         [$node],
