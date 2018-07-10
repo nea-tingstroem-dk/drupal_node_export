@@ -25,7 +25,7 @@ class NodeExport {
   /**
    *
    */
-  public function nodeExportFinishedCallback($success, $results, $operations) {
+  public static function nodeExportFinishedCallback($success, $results, $operations) {
     // The 'success' parameter means no fatal PHP errors were detected. All
     // other error management should be handled using 'results'.
     if ($success) {
