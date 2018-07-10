@@ -53,3 +53,11 @@ node_export.bulk_export_form:
     _form: '\Drupal\node_export\Form\BulkNodeExport'
   requirements:
     _permission: 'administer node_export'
+
+node_export.config:
+  path: '/admin/config/content/node_export'
+  defaults:
+    _title: 'Node Export Settings'
+    _form: '\Drupal\node_export\Form\NodeExportConfigForm'
+  requirements:
+    _permission: 'administer node_export'
