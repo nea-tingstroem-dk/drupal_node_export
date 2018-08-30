@@ -104,7 +104,7 @@ class BulkNodeExport extends FormBase {
     $count = 0;
     foreach ($this->userInput['entities'] as $node) {
       foreach ($node as $key => $value) {
-        $result[$count][$key] = $node->get($key)->getValue()[0];
+        $result[$count][$key] = $node->get($key)->getValue();
       }
       $count++;
     }
