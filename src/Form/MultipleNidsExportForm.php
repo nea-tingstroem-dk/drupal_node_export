@@ -51,23 +51,6 @@ class MultipleNidsExportForm extends FormBase {
         $form_state->setErrorByName('NIDS', $this->t('Please enter valid list of Node Ids.  "' . $nid . '" is not in right format'));
       }
     }
-
-     $ids = \Drupal::entityQuery('node')->condition('type', 'Article')->execute();
-    $flag = 0;
-    foreach ($ids as $values) {
-      if (in_array($values, $array)) {
-        $flag++;
-      } else {
-        $flag = 0;
-      }
-    }
-
-    if ($flag == 0) {
-      $form_state->setErrorByName('NIDS', $this->t('wrong Nids'));
-
-    }
-
-    
   }
 
   /**
