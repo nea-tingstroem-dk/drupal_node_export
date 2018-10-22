@@ -38,7 +38,8 @@ class NodeExportForm extends FormBase {
       '#type' => 'textarea',
       '#value' => $json,
       '#title' => t('Node Export Code is :'),
-      '#rows' => '15',
+        '#description' =>'Copy this Code and paste to the import form of new website so as to add these nodes to your new website',
+        '#rows' => '15',
     ];
     $form['submit'] = [
       '#type' => 'submit',

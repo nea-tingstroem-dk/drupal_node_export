@@ -30,7 +30,7 @@ class NodeImportForm extends FormBase {
       '#type' => 'textarea',
       '#default_value' => '',
       '#rows' => 15,
-      '#description' => t('Paste the code of a node export here.'),
+      '#description' => t('Paste the code of a node export here and check that new nodes are created or not after clicking on content.'),
       '#wysiwyg' => FALSE,
       '#required' => TRUE,
     ];
