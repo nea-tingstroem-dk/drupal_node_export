@@ -42,7 +42,6 @@ class MultipleNidsExportForm extends FormBase {
    */
   public function validateForm(array &$form, FormStateInterface $form_state) {
     $nids = $form_state->getValue('nids');
-    $array = [];
     $array = explode("\n", $nids);
 
     foreach ($array as $nid) {
@@ -50,6 +49,10 @@ class MultipleNidsExportForm extends FormBase {
       if (!filter_var($nid, FILTER_VALIDATE_INT)) {
         $form_state->setErrorByName('NIDS', $this->t('Please enter valid list of Node Ids.  "' . $nid . '" is not in right format'));
       }
+    }
+    if(count($array) != count(array_unique($array))) {
+      $form_state->setErrorByName('NIDS', $this->t('You have entered same Node IDs.'));
+
     }
   }
 
