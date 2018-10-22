@@ -86,7 +86,7 @@ function drush_node_export_export_callback() {
   $count=0;
   foreach ($nodes as $node) {
     foreach ($node as $key=>$value) {
-      $result[$count][$key]=$node->get($key)->getValue()[0];
+      $result[$count][$key]=$node->get($key)->getValue();
     }
     $count++;
   }

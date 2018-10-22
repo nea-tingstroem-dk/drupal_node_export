@@ -113,8 +113,7 @@ class BulkNodeExport extends ActionBase implements ContainerFactoryPluginInterfa
     foreach ($entities as $entity) {
       $ids[$entity->id()] = $entity;
     }
-    // print_r($ids);
-    // die();
+
     $this->tempStoreFactory->get('node_export_ids')
       ->set($this->currentUser->id(), $ids);
   }
