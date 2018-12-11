@@ -1,9 +1,9 @@
-node_export.import:
+node_export.content_export:
   title: 'Node Export - Import'
   parent: system.admin_content
   description: 'Import the Node'
   route_name: node_export.import
-node_export.export:
+node_export.content_import:
   title: 'Node Export - Export'
   parent: system.admin_content
   description: 'Export the Node'
