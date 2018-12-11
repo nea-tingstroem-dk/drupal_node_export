@@ -1,4 +1,4 @@
-name: 'Node export'
+name: 'Node Export'
 type: 'module'
 description: "Allows users to export content and then import into another Drupal installation."
 package: "Node export"
@@ -8,4 +8,4 @@ project: "node_export"
 configure: node_export.config
 datestamp: "1519888083"
 dependencies:
-  -  action
+  - drupal:action
