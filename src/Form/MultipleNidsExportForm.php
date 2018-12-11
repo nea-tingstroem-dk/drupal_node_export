@@ -78,7 +78,7 @@ class MultipleNidsExportForm extends FormBase {
     }
 
     batch_set($batch);
-    drupal_set_message(t('Please copy the Export Code and paste in your other drupal site.'));
+    drupal_set_message(t('The File with export code has been saved in your public directory'));
   }
 
 }
