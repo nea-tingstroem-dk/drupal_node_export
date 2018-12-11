@@ -2,7 +2,6 @@
 
 namespace Drupal\node_Export\Form;
 
-use Drupal\taxonomy\Entity\Term;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 
@@ -68,7 +67,7 @@ class NodeImportForm extends FormBase {
       $contentType = $node['type'][0]['target_id'];
       $bundle_fields = \Drupal::entityManager()->getFieldDefinitions('node', $contentType);
       foreach ($node as $fields => $value) {
-        if(!array_key_exists($fields, $bundle_fields)) {
+        if (!array_key_exists($fields, $bundle_fields)) {
           $form_state->setErrorByName('paste', $this->t('The content type does not have all the fields.'));
         }
       }

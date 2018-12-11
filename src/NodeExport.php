@@ -4,7 +4,6 @@ namespace Drupal\node_export;
 
 use Drupal\node\Entity\Node;
 
-
 /**
  * Provides a Node Export function.
  */

@@ -25,7 +25,7 @@ class NodeImport {
     unset($field_values['nid']);
     unset($field_values['vid']);
     unset($field_values['uuid']);
-    if($operation == 'new'){
+    if ($operation == 'new') {
       // Creates an instance of node.
       $nodenew = Node::create($field_values);
       // Save the node into the database.
@@ -33,8 +33,8 @@ class NodeImport {
       $context['message'] = $message;
       $context['results'][] = $results;
     }
-    else if($operation == 'replace'){
-      if(Node::load($node['nid'][0]['value'])) {
+    elseif ($operation == 'replace') {
+      if (Node::load($node['nid'][0]['value'])) {
         $node_to_replace = Node::load($node['nid'][0]['value']);
         foreach ($field_values as $field => $values) {
           $node_to_replace->set($field, $values);
@@ -54,6 +54,7 @@ class NodeImport {
       }
     }
   }
+
   /**
    *
    */
