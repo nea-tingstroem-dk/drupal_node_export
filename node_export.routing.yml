@@ -2,7 +2,7 @@ node_export.export:
   path: '/node/{node}/export'
   defaults:
     _form: '\Drupal\node_export\Form\NodeExportForm'
-    _title: 'Export'
+    _title: 'Export Node'
   requirements:
     _permission: 'node_export.export_node'
 
@@ -10,7 +10,7 @@ node_export.import:
   path: 'admin/content/import'
   defaults:
     _form: '\Drupal\node_export\Form\NodeImportForm'
-    _title: 'Import'
+    _title: 'Import Node'
   requirements:
     _permission: 'node_export.import_node'
 
@@ -18,7 +18,7 @@ node_export.import_file:
   path: 'admin/content/import/file'
   defaults:
     _form: '\Drupal\node_export\Form\NodeImportFile'
-    _title: 'Import File'
+    _title: 'Import Nodes from File'
   requirements:
     _permission: 'node_export.import_node'
 
@@ -26,14 +26,14 @@ node_export.export_content_type:
   path: 'admin/content/emport/contenttype'
   defaults:
     _form: '\Drupal\node_export\Form\MultipleNodeExportForm'
-    _title: 'Node Exports : Multiple'
+    _title: 'Export Nodes using Content Type'
   requirements:
     _permission: 'node_export.export_node'
 
 node_export.export_multiple_submit:
   path: 'admin/content/export/{content_type}'
   defaults:
-    _title: 'Node Exports : Multiple'
+    _title: 'Export Nodes using Content Type'
     _form: '\Drupal\node_export\Form\MultipleNodeExportConfirm'
   requirements:
     _permission: 'node_export.export_node'
@@ -41,7 +41,7 @@ node_export.export_multiple_submit:
 node_export.export_nids:
   path: 'admin/content/export/nids'
   defaults:
-    _title: 'Node Exports : Nids'
+    _title: 'Export Nodes using Node IDs'
     _form: '\Drupal\node_export\Form\MultipleNidsExportForm'
   requirements:
     _permission: 'node_export.export_node'
