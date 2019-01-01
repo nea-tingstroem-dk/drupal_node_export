@@ -10,9 +10,16 @@ use Drupal\node\Entity\Node;
 class NodeImport {
 
   /**
+   * Batch operations method to import a given node object.
    *
+   * @param \Drupal\node\Entity\Node $node
+   *   Node object to be imported.
+   * @param array $context
+   *   An array of contextual key/value information for rebuild batch process.
+   *
+   * @throws \Drupal\Core\Entity\EntityStorageException
    */
-  public static function nodeImport($node, &$context) {
+  public static function nodeImport(Node $node, array &$context) {
     $message = 'Importing Nodes...';
     $results = [];
     $config = \Drupal::config('node_export.settings');
@@ -56,9 +63,16 @@ class NodeImport {
   }
 
   /**
+   * Batch finish callback method. Handles results & display messages to user.
    *
+   * @param bool $success
+   *   Whether or not any fatal PHP errors were detected.
+   * @param array $results
+   *   An array containing the results key of context array.
+   * @param array $operations
+   *   An array containing batch operations.
    */
-  public static function nodeImportFinishedCallback($success, $results, $operations) {
+  public static function nodeImportFinishedCallback($success, array $results, array $operations) {
     // The 'success' parameter means no fatal PHP errors were detected. All
     // other error management should be handled using 'results'.
     if ($success) {
