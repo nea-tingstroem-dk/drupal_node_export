@@ -80,18 +80,30 @@ class NodeExport {
   }
 
   /**
+   * Batch operations method to export a node with given node ID.
    *
+   * @param int $nid
+   *   ID of node to be exported.
+   * @param array $context
+   *   An array of contextual key/value information for rebuild batch process.
    */
-  public static function nodeExport($nid, &$context) {
+  public static function nodeExport($nid, array &$context) {
     $message = 'Exporting Nodes...';
     $context['results'][] = $nid;
     $context['message'] = $message;
   }
 
   /**
+   * Batch finish callback method. Handles results & display messages to user.
    *
+   * @param bool $success
+   *   Whether or not any fatal PHP errors were detected.
+   * @param array $results
+   *   An array containing the results key of context array.
+   * @param array $operations
+   *   An array containing batch operations.
    */
-  public static function nodeExportFinishedCallback($success, $results, $operations) {
+  public static function nodeExportFinishedCallback($success, array $results, array $operations) {
     // The 'success' parameter means no fatal PHP errors were detected. All
     // other error management should be handled using 'results'.
     if ($success) {
