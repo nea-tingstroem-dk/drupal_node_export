@@ -12,14 +12,14 @@ class NodeImport {
   /**
    * Batch operations method to import a given node object.
    *
-   * @param \Drupal\node\Entity\Node $node
-   *   Node object to be imported.
+   * @param array $node
+   *   An exported node array.
    * @param array $context
    *   An array of contextual key/value information for rebuild batch process.
    *
    * @throws \Drupal\Core\Entity\EntityStorageException
    */
-  public static function nodeImport(Node $node, array &$context) {
+  public static function nodeImport(array $node, array &$context) {
     $message = 'Importing Nodes...';
     $results = [];
     $config = \Drupal::config('node_export.settings');
