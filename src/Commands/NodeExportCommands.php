@@ -4,6 +4,7 @@ namespace Drupal\node_export\Commands;
 
 use Drush\Commands\DrushCommands;
 use Drupal\node_export\NodeExport;
+use Drupal\node_export\NodeImport;
 
 /**
  * A Drush commandfile.
@@ -49,6 +50,39 @@ class NodeExportCommands extends DrushCommands {
     }
     else {
       $this->writeln($export);
+    }
+  }
+
+  /**
+   * Import nodes.
+   *
+   * @param string $file
+   *   File containing exported node code.
+   *
+   * @usage node_import:nodes '/path/to/file.json'
+   *   Import nodes from a given file.
+   *
+   * @command node_import:nodes
+   */
+  public function importNode($file) {
+    $data = file_get_contents($file);
+    if ($data) {
+      $nodes = json_decode($data, TRUE);
+      $countImported = 0;
+      $countNotImported = 0;
+      foreach ($nodes as $node) {
+        $id = NodeImport::import($node);
+        $id ? $countImported++ : $countNotImported++;
+      }
+      if ($countImported > 0) {
+        $this->logger()->success(dt('{count} nodes imported successfully.', ['count' => $countImported]));
+      }
+      if ($countNotImported > 0) {
+        $this->logger()->error(dt('{count} nodes could not be imported.', ['count' => $countNotImported]));
+      }
+    }
+    else {
+      $this->logger()->error('Could not read the file.');
     }
   }
 

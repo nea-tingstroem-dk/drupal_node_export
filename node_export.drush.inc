@@ -1,6 +1,7 @@
 <?php
 use Drupal\node\Entity\Node;
 use Drupal\node_export\NodeExport;
+use Drupal\node_export\NodeImport;
 
 /**
  * @file
@@ -25,6 +26,17 @@ function node_export_drush_command() {
    'examples' => array(
       'drush node-export-export 45 46 47' =>
         "export nodes with node IDs 45, 46, and 47.",
+    ),
+  ];
+  $commands['import_nodes'] = [
+    'description' => 'Import nodes exported using Node export.',
+    'aliases' => ['ne-import'],
+    'arguments' => array(
+      'file' => 'File containing exported node code.',
+    ),
+    'examples' => array(
+      'drush node_import_nodes "/path/to/file"' =>
+        'Import nodes from file located at /path/to/file.',
     ),
   ];
   return $commands;
@@ -86,5 +98,30 @@ function drush_node_export_export_callback() {
   else {
     drush_print_r($export);
   }
+}
 
+/**
+ * Drush 8 command to import nodes.
+ */
+function drush_node_export_import_nodes() {
+  $file = drush_get_arguments()[1];
+  $data = file_get_contents($file);
+  if ($data) {
+    $nodes = json_decode($data, TRUE);
+    $countImported = 0;
+    $countNotImported = 0;
+    foreach ($nodes as $node) {
+      $id = NodeImport::import($node);
+      $id ? $countImported++ : $countNotImported++;
+    }
+    if ($countImported > 0) {
+      drush_print(dt('@count nodes imported successfully.', ['@count' => $countImported]));
+    }
+    if ($countNotImported > 0) {
+      drush_set_error(dt('@count nodes could not be imported.', ['@count' => $countNotImported]));
+    }
+  }
+  else {
+    drush_set_error('Could not read the file.');
+  }
 }
