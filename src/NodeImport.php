@@ -2,6 +2,7 @@
 
 namespace Drupal\node_export;
 
+use Drupal\Core\Entity\EntityStorageException;
 use Drupal\node\Entity\Node;
 
 /**
@@ -10,56 +11,93 @@ use Drupal\node\Entity\Node;
 class NodeImport {
 
   /**
+   * Prepares a field-value array for the node to be imported.
+   *
+   * @param array $nodeArray
+   *   An exported node array.
+   *
+   * @return array
+   *   An array containing field-value pairs of the node.
+   */
+  protected static function unload(array $nodeArray) {
+    $fieldValues = [];
+    foreach ($nodeArray as $fields => $value) {
+      $fieldValues[$fields] = $value;
+    }
+    $fieldValues['type'] = $nodeArray['type'][0]['target_id'];
+    return $fieldValues;
+  }
+
+  /**
+   * Imports a node with given field-value array.
+   *
+   * @param array $nodeArray
+   *   An exported node array.
+   *
+   * @return int
+   *   The ID of the imported node.
+   */
+  public static function import(array $nodeArray) {
+
+    $fieldValues = self::unload($nodeArray);
+    $config = \Drupal::config('node_export.settings');
+    $operation = $config->get('node_export_import');
+    $id = $fieldValues['nid'][0]['value'];
+
+    unset($fieldValues['nid']);
+    unset($fieldValues['vid']);
+    unset($fieldValues['uuid']);
+
+    switch ($operation) {
+      case 'new':
+        $newNode = Node::create($fieldValues);
+        break;
+
+      case 'replace':
+        $newNode = Node::load($id);
+        if ($newNode) {
+          foreach ($fieldValues as $field => $values) {
+            $newNode->set($field, $values);
+          }
+          $newNode->setNewRevision(TRUE);
+          $newNode->setRevisionCreationTime(\Drupal::time()->getRequestTime());
+          $newNode->setRevisionUserId($fieldValues['uid'][0]['target_id']);
+        }
+        else {
+          $newNode = Node::create($fieldValues);
+        }
+        break;
+
+      case 'skip':
+        if (Node::load($id)) {
+          return $id;
+        }
+        $newNode = Node::create($fieldValues);
+        break;
+    }
+
+    try {
+      $newNode->save();
+      $id = $newNode->id();
+    }
+    catch (EntityStorageException $e) {
+      \Drupal::logger('node_export')->error($e->getMessage());
+    }
+    return $id;
+  }
+
+  /**
    * Batch operations method to import a given node object.
    *
-   * @param array $node
+   * @param array $nodeArray
    *   An exported node array.
    * @param array $context
    *   An array of contextual key/value information for rebuild batch process.
-   *
-   * @throws \Drupal\Core\Entity\EntityStorageException
    */
-  public static function nodeImport(array $node, array &$context) {
+  public static function nodeImport(array $nodeArray, array &$context) {
     $message = 'Importing Nodes...';
-    $results = [];
-    $config = \Drupal::config('node_export.settings');
-    $operation = $config->get('node_export_import');
-    $field_values = [];
-    foreach ($node as $fields => $value) {
-      $field_values[$fields] = $value;
-    }
-    $field_values['type'] = $node['type'][0]['target_id'];
-    unset($field_values['nid']);
-    unset($field_values['vid']);
-    unset($field_values['uuid']);
-    if ($operation == 'new') {
-      // Creates an instance of node.
-      $nodenew = Node::create($field_values);
-      // Save the node into the database.
-      $nodenew->save();
-      $context['message'] = $message;
-      $context['results'][] = $results;
-    }
-    elseif ($operation == 'replace') {
-      if (Node::load($node['nid'][0]['value'])) {
-        $node_to_replace = Node::load($node['nid'][0]['value']);
-        foreach ($field_values as $field => $values) {
-          $node_to_replace->set($field, $values);
-        }
-        $node_to_replace->setNewRevision(TRUE);
-        $node_to_replace->setRevisionCreationTime(REQUEST_TIME);
-        $node_to_replace->setRevisionUserId($field_values['uid'][0]['target_id']);
-        $node_to_replace->save();
-        $context['message'] = $message;
-        $context['results'][] = $results;
-      }
-      else {
-        $nodenew = Node::create($field_values);
-        $nodenew->save();
-        $context['message'] = $message;
-        $context['results'][] = $results;
-      }
-    }
+    $context['message'] = $message;
+    $context['results'][] = self::import($nodeArray);
   }
 
   /**
