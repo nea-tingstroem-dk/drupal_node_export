@@ -37,7 +37,7 @@ class NodeExport {
     $nodesArray = [];
     foreach ($nodes as $node) {
       foreach ($node as $key => $value) {
-        $nodesArray[$index][$key] = $node->get($key)->getValue()[0];
+        $nodesArray[$index][$key] = $node->get($key)->getValue();
       }
       $index++;
     }
