@@ -16,16 +16,39 @@ class NodeImport {
    * @param array $nodeArray
    *   An exported node array.
    *
-   * @return array
-   *   An array containing field-value pairs of the node.
+   * @return array|bool
+   *   Returns an array containing field-value pairs of the node or FALSE.
    */
   protected static function unload(array $nodeArray) {
     $fieldValues = [];
-    foreach ($nodeArray as $fields => $value) {
-      $fieldValues[$fields] = $value;
+    $contentType = $nodeArray['type'][0]['target_id'];
+    if (self::contentTypeExists($contentType)) {
+      $fieldValues['type'] = $contentType;
+      $bundleFields = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', $fieldValues['type']);
+      foreach ($nodeArray as $fields => $value) {
+        if (!array_key_exists($fields, $bundleFields)) {
+          return FALSE;
+        }
+        $fieldValues[$fields] = $value;
+      }
     }
-    $fieldValues['type'] = $nodeArray['type'][0]['target_id'];
     return $fieldValues;
+  }
+
+  /**
+   * Checks whether a given content type exists or not.
+   *
+   * @param string $contentType
+   *   Content type to be checked.
+   *
+   * @return bool
+   *   Whether a given content type exists or not.
+   */
+  protected static function contentTypeExists($contentType) {
+    $contentTypes = \Drupal::service('entity.manager')
+      ->getStorage('node_type')
+      ->loadMultiple();
+    return array_key_exists($contentType, $contentTypes);
   }
 
   /**
@@ -34,12 +57,15 @@ class NodeImport {
    * @param array $nodeArray
    *   An exported node array.
    *
-   * @return int
-   *   The ID of the imported node.
+   * @return int|bool
+   *   Returns the ID of the imported node or FALSE if import is not possible.
    */
   public static function import(array $nodeArray) {
 
     $fieldValues = self::unload($nodeArray);
+    if (!$fieldValues) {
+      return FALSE;
+    }
     $config = \Drupal::config('node_export.settings');
     $operation = $config->get('node_export_import');
     $id = $fieldValues['nid'][0]['value'];
@@ -97,7 +123,13 @@ class NodeImport {
   public static function nodeImport(array $nodeArray, array &$context) {
     $message = 'Importing Nodes...';
     $context['message'] = $message;
-    $context['results'][] = self::import($nodeArray);
+    $id = NodeImport::import($nodeArray);
+    if ($id) {
+      $context['results']['imported'][] = $id;
+    }
+    else {
+      $context['results']['not_imported'][] = $id;
+    }
   }
 
   /**
@@ -114,10 +146,19 @@ class NodeImport {
     // The 'success' parameter means no fatal PHP errors were detected. All
     // other error management should be handled using 'results'.
     if ($success) {
-      $message = \Drupal::translation()->formatPlural(
-        count($results),
-        'One node processed.', '@count posts processed.'
-      );
+      $message = '';
+      if (count($results['imported']) > 0) {
+        $message .= \Drupal::translation()->formatPlural(
+          count($results['imported']),
+          'One node imported.', '@count nodes imported.'
+        );
+      }
+      if (count($results['not_imported']) > 0) {
+        $message .= "\n" . \Drupal::translation()->formatPlural(
+          count($results['not_imported']),
+          'One node could not be imported.', '@count nodes could not be imported.'
+        );
+      }
     }
     else {
       $message = t('Finished with an error.');
