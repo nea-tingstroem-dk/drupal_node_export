@@ -23,14 +23,14 @@ class NodeImport {
     $fieldValues = [];
     $contentType = $nodeArray['type'][0]['target_id'];
     if (self::contentTypeExists($contentType)) {
-      $fieldValues['type'] = $contentType;
-      $bundleFields = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', $fieldValues['type']);
+      $bundleFields = \Drupal::service('entity_field.manager')->getFieldDefinitions('node', $contentType);
       foreach ($nodeArray as $fields => $value) {
         if (!array_key_exists($fields, $bundleFields)) {
           return FALSE;
         }
         $fieldValues[$fields] = $value;
       }
+      $fieldValues['type'] = $contentType;
     }
     return $fieldValues;
   }
@@ -147,13 +147,13 @@ class NodeImport {
     // other error management should be handled using 'results'.
     if ($success) {
       $message = '';
-      if (count($results['imported']) > 0) {
+      if (array_key_exists('imported', $results) && count($results['imported']) > 0) {
         $message .= \Drupal::translation()->formatPlural(
           count($results['imported']),
           'One node imported.', '@count nodes imported.'
         );
       }
-      if (count($results['not_imported']) > 0) {
+      if (array_key_exists('not_imported', $results) && count($results['not_imported']) > 0) {
         $message .= "\n" . \Drupal::translation()->formatPlural(
           count($results['not_imported']),
           'One node could not be imported.', '@count nodes could not be imported.'
