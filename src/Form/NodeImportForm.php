@@ -21,12 +21,9 @@ class NodeImportForm extends FormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
-    $form['upload_from_file'] = [
-      '#type' => 'markup',
-      '#markup' => '<a href="import/file">Import from file</a>',
-    ];
     $form['paste'] = [
       '#type' => 'textarea',
+      '#title' => 'Exported Code',
       '#default_value' => '',
       '#rows' => 15,
       '#description' => t('Paste the code of a node export here and check that new nodes are created or not after clicking on content.'),
