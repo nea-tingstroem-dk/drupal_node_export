@@ -30,12 +30,14 @@ class NodeExportCommands extends DrushCommands {
    * @options save
    *   An option to specify whether or not to save the file.
    *
-   * @usage node_export:nodes 1,2,3,4,5 OR all
+   * @usage node-export-export 1,2,3,4,5 OR all
    *   Export all nodes or specify the nids.
    *
-   * @command node_export:nodes
+   * @command node-export-export
+   *
+   * @aliases ne-export
    */
-  public function exportNode($nodes, array $options = ['save' => 'n']) {
+  public function exportNode($nodes = 'all', array $options = ['save' => 'n']) {
     $save = substr(strtolower($options['save']), 0, 1) === 'y';
     $ids = $nodes === 'all' ? [] : explode(',', ltrim($nodes));
     $export = NodeExport::export($ids, 'json', $save);
@@ -59,10 +61,12 @@ class NodeExportCommands extends DrushCommands {
    * @param string $file
    *   File containing exported node code.
    *
-   * @usage node_import:nodes '/path/to/file.json'
+   * @usage node-export-import '/path/to/file.json'
    *   Import nodes from a given file.
    *
-   * @command node_import:nodes
+   * @command node-export-import
+   *
+   * @aliases ne-import
    */
   public function importNode($file) {
     $data = file_get_contents($file);

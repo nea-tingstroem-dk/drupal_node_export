@@ -13,7 +13,8 @@ use Drupal\node_export\NodeImport;
  */
 function node_export_drush_command() {
 
-  $commands['node_export_export_callback'] = [
+  $commands['node-export-export'] = [
+    'callback' => 'drush_node_export_export',
     'description' => 'Export nodes using Node export.',
     'aliases' => ['ne-export'],
     'node_export alias for' => "node_export_export",
@@ -28,15 +29,16 @@ function node_export_drush_command() {
         "export nodes with node IDs 45, 46, and 47.",
     ),
   ];
-  $commands['import_nodes'] = [
+  $commands['node-export-import'] = [
+    'callback' => 'drush_node_export_import',
     'description' => 'Import nodes exported using Node export.',
     'aliases' => ['ne-import'],
     'arguments' => array(
       'file' => 'File containing exported node code.',
     ),
     'examples' => array(
-      'drush node_import_nodes "/path/to/file"' =>
-        'Import nodes from file located at /path/to/file.',
+      'drush node-export-import "/path/to/file.json"' =>
+        'Import nodes from file located at /path/to/file.json.',
     ),
   ];
   return $commands;
@@ -82,7 +84,7 @@ function node_export_drush_help($section) {
 /**
  * Drush command logic for command node_export_export.
  */
-function drush_node_export_export_callback() {
+function drush_node_export_export() {
   $ids = array_filter(func_get_args(), 'is_numeric');
   $save = substr(strtolower(drush_get_option('file')), 0, 1) === 'y';
   $export = NodeExport::export($ids, 'json', $save);
@@ -103,7 +105,7 @@ function drush_node_export_export_callback() {
 /**
  * Drush 8 command to import nodes.
  */
-function drush_node_export_import_nodes() {
+function drush_node_export_import() {
   $file = drush_get_arguments()[1];
   $data = file_get_contents($file);
   if ($data) {
