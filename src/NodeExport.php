@@ -3,7 +3,7 @@
 namespace Drupal\node_export;
 
 use Drupal\node\Entity\Node;
-
+use Drupal\Core\File\FileSystemInterface;
 /**
  * Provides a Node Export function.
  */
@@ -19,7 +19,7 @@ class NodeExport {
    *   A URI for the file to be saved.
    */
   protected static function getFileUri($format) {
-    return uniqid(file_default_scheme() . '://node_export_') . '.' . strtolower($format);
+    return uniqid(\Drupal::config('system.file')->get('default_scheme') . '://node_export_') . '.' . strtolower($format);
   }
 
   /**
@@ -76,7 +76,7 @@ class NodeExport {
         // TODO: Implement XML.
         break;
     }
-    return $save ? file_save_data($data, NodeExport::getFileUri($format), FILE_EXISTS_REPLACE) : $data;
+    return $save ? file_save_data($data, NodeExport::getFileUri($format), FileSystemInterface::EXISTS_REPLACE) : $data;
   }
 
   /**
@@ -118,7 +118,7 @@ class NodeExport {
     $file = NodeExport::export($results, 'json', TRUE);
     if ($file) {
       $message = $message . ' to ' . \Drupal::service('file_system')->realpath($file->getFileUri());
-      drupal_set_message($message);
+      \Drupal::messenger()->addStatus($message);
     }
   }
 
