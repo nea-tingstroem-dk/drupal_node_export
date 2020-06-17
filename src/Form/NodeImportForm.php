@@ -66,7 +66,7 @@ class NodeImportForm extends FormBase {
       ];
     }
     batch_set($batch);
-    drupal_set_message(t('Node has been imported succesfully.'));
+    $this->messenger()->addStatus(t('Node has been imported succesfully.'));
   }
 
 }
