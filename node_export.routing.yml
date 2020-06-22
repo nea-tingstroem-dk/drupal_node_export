@@ -23,7 +23,7 @@ node_export.import_file:
     _permission: 'node_export.import_node'
 
 node_export.export_content_type:
-  path: 'admin/content/emport/contenttype'
+  path: 'admin/content/export/contenttype'
   defaults:
     _form: '\Drupal\node_export\Form\MultipleNodeExportForm'
     _title: 'Export Nodes using Content Type'

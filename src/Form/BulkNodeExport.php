@@ -59,7 +59,7 @@ class BulkNodeExport extends FormBase {
   /**
    * Constructs a \Drupal\node_export\Form\BulkNodeExport.
    *
-   * @param Drupal\Core\TempStore\PrivateTempStoreFactory $temp_store_factory
+   * @param \Drupal\Core\TempStore\PrivateTempStoreFactory $temp_store_factory
    *   Temp storage.
    * @param \Drupal\Core\Session\SessionManagerInterface $session_manager
    *   Session.
@@ -98,7 +98,7 @@ class BulkNodeExport extends FormBase {
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
-    drupal_set_message($this->t('This module is experiemental. PLEASE do not use on production databases without prior testing and a complete database dump.'), 'warning');
+    $this->messenger()->addWarning($this->t('This module is experiemental. PLEASE do not use on production databases without prior testing and a complete database dump.'));
     $this->userInput['entities'] = $this->tempStoreFactory
       ->get('node_export_ids')
       ->get($this->currentUser->id());

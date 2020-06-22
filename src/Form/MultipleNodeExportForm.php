@@ -64,10 +64,10 @@ class MultipleNodeExportForm extends FormBase {
         $batch['operations'][] = ['\Drupal\node_export\NodeExport::nodeExport', [$nid]];
       }
       batch_set($batch);
-      drupal_set_message(t('The File with export code has been saved in your public directory'));
+      $this->messenger()->addStatus(t('The File with export code has been saved in your public directory'));
     }
     else {
-      drupal_set_message(t('There are no nodes to export.'), 'error');
+      $this->messenger()->addError(t('There are no nodes to export.'));
     }
   }
 
