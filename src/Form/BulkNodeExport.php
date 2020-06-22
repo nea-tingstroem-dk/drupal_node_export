@@ -7,7 +7,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Session\SessionManagerInterface;
 use Drupal\node_export\NodeExport;
-use Drupal\user\PrivateTempStoreFactory;
+use Drupal\Core\TempStore\PrivateTempStoreFactory;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Core\Routing\RouteBuilderInterface;
 
@@ -59,7 +59,7 @@ class BulkNodeExport extends FormBase {
   /**
    * Constructs a \Drupal\node_export\Form\BulkNodeExport.
    *
-   * @param \Drupal\user\PrivateTempStoreFactory $temp_store_factory
+   * @param Drupal\Core\TempStore\PrivateTempStoreFactory $temp_store_factory
    *   Temp storage.
    * @param \Drupal\Core\Session\SessionManagerInterface $session_manager
    *   Session.
@@ -80,7 +80,7 @@ class BulkNodeExport extends FormBase {
    */
   public static function create(ContainerInterface $container) {
     return new static(
-      $container->get('user.private_tempstore'),
+      $container->get('tempstore.private'),
       $container->get('session_manager'),
       $container->get('current_user'),
       $container->get('router.builder')
