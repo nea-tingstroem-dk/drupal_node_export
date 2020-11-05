@@ -1,5 +1,10 @@
 <?php
-use Drupal\node\Entity\Node;
+
+/**
+ * @file
+ * Drush integration for Node Export module.
+ */
+
 use Drupal\node_export\NodeExport;
 use Drupal\node_export\NodeImport;
 
@@ -18,42 +23,37 @@ function node_export_drush_command() {
     'description' => 'Export nodes using Node export.',
     'aliases' => ['ne-export'],
     'node_export alias for' => "node_export_export",
-    'arguments' => array(
+    'arguments' => [
       'nids' => "A list of space-separated node IDs to export.",
-    ),
-    'options' => array(
+    ],
+    'options' => [
       'file' => "The filename of the output file.  If supplied, the node code will be exported to that file, otherwise it will export to stdout.",
-    ),
-   'examples' => array(
+    ],
+    'examples' => [
       'drush node-export-export 45 46 47' =>
-        "export nodes with node IDs 45, 46, and 47.",
-    ),
+      "export nodes with node IDs 45, 46, and 47.",
+    ],
   ];
   $commands['node-export-import'] = [
     'callback' => 'drush_node_export_import',
     'description' => 'Import nodes exported using Node export.',
     'aliases' => ['ne-import'],
-    'arguments' => array(
+    'arguments' => [
       'file' => 'File containing exported node code.',
-    ),
-    'examples' => array(
+    ],
+    'examples' => [
       'drush node-export-import "/path/to/file.json"' =>
-        'Import nodes from file located at /path/to/file.json.',
-    ),
+      'Import nodes from file located at /path/to/file.json.',
+    ],
   ];
   return $commands;
 }
+
 /**
  * Implements hook_drush_help().
  *
  * This function is called whenever a drush user calls
- * 'drush help <name-of-your-command>'
- *
- * @param
- *   A string with the help section (prepend with 'drush:')
- *
- * @return
- *   A string with the help text for your command.
+ * 'drush help <name-of-your-command>'.
  */
 function node_export_drush_help($section) {
   // This is to prevent duplication of information from hook_drush_command().
@@ -74,13 +74,14 @@ function node_export_drush_help($section) {
       $out .= "\n\nExamples:";
       if (isset($command_info['examples'])) {
         foreach ($command_info['examples'] as $k => $v) {
-          $out .= "\n" . $k ."          ". $v;
+          $out .= "\n" . $k . "          " . $v;
         }
       }
       return dt($out);
     }
   }
 }
+
 /**
  * Drush command logic for command node_export_export.
  */

@@ -45,7 +45,7 @@ class NodeImport {
    *   Whether a given content type exists or not.
    */
   protected static function contentTypeExists($contentType) {
-    $contentTypes = \Drupal::service('entity.manager')
+    $contentTypes = \Drupal::service('entity_type.manager')
       ->getStorage('node_type')
       ->loadMultiple();
     return array_key_exists($contentType, $contentTypes);
@@ -161,7 +161,7 @@ class NodeImport {
       }
     }
     else {
-      $message = t('Finished with an error.');
+      $message = $this->t('Finished with an error.');
     }
     \Drupal::messenger()->addStatus($message);
   }

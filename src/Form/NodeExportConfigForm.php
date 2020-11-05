@@ -39,29 +39,29 @@ class NodeExportConfigForm extends ConfigFormBase {
     $config = $this->config('node_export.settings');
     $form['basic'] = [
       '#type' => 'fieldset',
-      '#title' => t('General settings'),
+      '#title' => $this->t('General settings'),
     ];
     $form['basic']['node_export_format'] = [
       '#type' => 'radios',
-      '#title' => t('Format to use when exporting a node'),
+      '#title' => $this->t('Format to use when exporting a node'),
       '#default_value' => 'JSON',
-      '#options' => ['JSON' => t('JSON')],
-      '#description' => t("Right Now we use only JSON Foramt."),
+      '#options' => ['JSON' => $this->t('JSON')],
+      '#description' => $this->t("Right Now we use only JSON Foramt."),
     ];
     $form['basic']['node_export_existing'] = [
       '#type' => 'radios',
-      '#title' => t('When importing a node that already exists'),
+      '#title' => $this->t('When importing a node that already exists'),
       '#options' => [
-        'new' => t('Create a new node'),
-        'replace' => t('Create a new revision of the existing node'),
-        'skip' => t('Skip the node'),
+        'new' => $this->t('Create a new node'),
+        'replace' => $this->t('Create a new revision of the existing node'),
+        'skip' => $this->t('Skip the node'),
       ],
-      '#description' => t('UUIDs are used to uniquely identify nodes.'),
+      '#description' => $this->t('UUIDs are used to uniquely identify nodes.'),
       '#default_value' => $config->get('node_export_import'),
     ];
     $form['submit'] = [
       '#type' => 'submit',
-      '#value' => t('Save Configuration'),
+      '#value' => $this->t('Save Configuration'),
     ];
     return $form;
   }

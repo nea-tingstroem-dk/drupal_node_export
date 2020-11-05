@@ -22,7 +22,7 @@ class MultipleNodeExportForm extends FormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
     // Loads all the content typess in the drupal site.
-    $contentTypes = \Drupal::service('entity.manager')->getStorage('node_type')->loadMultiple();
+    $contentTypes = \Drupal::service('entity_type.manager')->getStorage('node_type')->loadMultiple();
     $contentTypesList = [];
 
     foreach ($contentTypes as $contentType) {
@@ -30,16 +30,16 @@ class MultipleNodeExportForm extends FormBase {
     }
 
     $form['ct'] = [
-      '#markup' => t('Select the content type of the node you want to export : '),
+      '#markup' => $this->t('Select the content type of the node you want to export : '),
     ];
     $form['export_type'] = [
       '#type' => 'select',
-      '#title' => t('Select Type'),
+      '#title' => $this->t('Select Type'),
       '#options' => $contentTypesList,
     ];
     $form['submit'] = [
       '#type' => 'submit',
-      '#value' => t('Export'),
+      '#value' => $this->t('Export'),
     ];
     return $form;
   }
@@ -52,11 +52,11 @@ class MultipleNodeExportForm extends FormBase {
     // Loads all the node of selected content type.
     $nids = \Drupal::entityQuery('node')->condition('type', $export_type)->execute();
     $batch = [
-      'title' => t('Generating Export Code...'),
+      'title' => $this->t('Generating Export Code...'),
       'operations' => [],
-      'init_message'     => t('Exporting '),
-      'progress_message' => t('Processed @current out of @total.'),
-      'error_message'    => t('An error occurred during processing'),
+      'init_message'     => $this->t('Exporting '),
+      'progress_message' => $this->t('Processed @current out of @total.'),
+      'error_message'    => $this->t('An error occurred during processing'),
       'finished' => '\Drupal\node_export\NodeExport::nodeExportFinishedCallback',
     ];
     if (!empty($nids)) {
@@ -64,10 +64,10 @@ class MultipleNodeExportForm extends FormBase {
         $batch['operations'][] = ['\Drupal\node_export\NodeExport::nodeExport', [$nid]];
       }
       batch_set($batch);
-      $this->messenger()->addStatus(t('The File with export code has been saved in your public directory'));
+      $this->messenger()->addStatus($this->t('The File with export code has been saved in your public directory'));
     }
     else {
-      $this->messenger()->addError(t('There are no nodes to export.'));
+      $this->messenger()->addError($this->t('There are no nodes to export.'));
     }
   }
 

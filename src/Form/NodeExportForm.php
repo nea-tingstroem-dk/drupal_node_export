@@ -28,13 +28,13 @@ class NodeExportForm extends FormBase {
     $form['export_code'] = [
       '#type' => 'textarea',
       '#value' => $json,
-      '#title' => t('Node Export Code is :'),
+      '#title' => $this->t('Node Export Code is :'),
       '#description' => 'Copy this Code and paste to the import form of new website so as to add these nodes to your new website',
       '#rows' => '15',
     ];
     $form['submit'] = [
       '#type' => 'submit',
-      '#value' => t('Download'),
+      '#value' => $this->t('Download'),
     ];
     $form['nid'] = [
       '#type' => 'hidden',

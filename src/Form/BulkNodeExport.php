@@ -106,12 +106,12 @@ class BulkNodeExport extends FormBase {
     $form['export_code'] = [
       '#type' => 'textarea',
       '#value' => $json,
-      '#title' => t('Node Export Code is :'),
+      '#title' => $this->t('Node Export Code is :'),
       '#rows' => '15',
     ];
     $form['submit'] = [
       '#type' => 'submit',
-      '#value' => t('Download'),
+      '#value' => $this->t('Download'),
     ];
     return $form;
   }

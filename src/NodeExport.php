@@ -4,6 +4,7 @@ namespace Drupal\node_export;
 
 use Drupal\node\Entity\Node;
 use Drupal\Core\File\FileSystemInterface;
+
 /**
  * Provides a Node Export function.
  */
@@ -113,7 +114,7 @@ class NodeExport {
       );
     }
     else {
-      $message = t('Finished with an error.');
+      $message = $this->t('Finished with an error.');
     }
     $file = NodeExport::export($results, 'json', TRUE);
     if ($file) {

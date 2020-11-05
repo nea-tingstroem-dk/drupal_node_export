@@ -27,7 +27,7 @@ class MultipleNidsExportForm extends FormBase {
       '#title' => 'Node Ids',
       '#cols' => 10,
       '#rows' => 10,
-      '#description' => t('Enter the line separated node ids'),
+      '#description' => $this->t('Enter the line separated node ids'),
       '#required' => TRUE,
     ];
     $form['submit'] = [
@@ -47,7 +47,7 @@ class MultipleNidsExportForm extends FormBase {
     foreach ($array as $nid) {
       $nid = trim($nid);
       if (!filter_var($nid, FILTER_VALIDATE_INT)) {
-        $form_state->setErrorByName('NIDS', $this->t('Please enter valid list of Node Ids.  "' . $nid . '" is not in right format'));
+        $form_state->setErrorByName('NIDS', $this->t('Please enter valid list of Node Ids. "@node_id" is not in right format', ['@node_id' => $nid]));
       }
     }
     if (count($array) != count(array_unique($array))) {
@@ -65,11 +65,11 @@ class MultipleNidsExportForm extends FormBase {
     $nids = explode("\n", $nid);
 
     $batch = [
-      'title' => t('Exporting Nodes...'),
+      'title' => $this->t('Exporting Nodes...'),
       'operations' => [],
-      'init_message'     => t('Commencing'),
-      'progress_message' => t('Processed @current out of @total.'),
-      'error_message'    => t('An error occurred during processing'),
+      'init_message'     => $this->t('Commencing'),
+      'progress_message' => $this->t('Processed @current out of @total.'),
+      'error_message'    => $this->t('An error occurred during processing'),
       'finished' => '\Drupal\node_export\NodeExport::nodeExportFinishedCallback',
     ];
     foreach ($nids as $nid) {
@@ -78,7 +78,7 @@ class MultipleNidsExportForm extends FormBase {
     }
 
     batch_set($batch);
-    $this->messenger()->addStatus(t('The File with export code has been saved in your public directory'));
+    $this->messenger()->addStatus($this->t('The File with export code has been saved in your public directory'));
   }
 
 }

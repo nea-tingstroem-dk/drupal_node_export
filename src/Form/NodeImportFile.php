@@ -55,11 +55,11 @@ class NodeImportFile extends FormBase {
     }
     $nodes = json_decode($data, TRUE);
     $batch = [
-      'title' => t('Importing Nodes...'),
+      'title' => $this->t('Importing Nodes...'),
       'operations' => [],
-      'init_message' => t('Imporitng'),
-      'progress_message' => t('Processed @current out of @total.'),
-      'error_message' => t('An error occurred during processing'),
+      'init_message' => $this->t('Imporitng'),
+      'progress_message' => $this->t('Processed @current out of @total.'),
+      'error_message' => $this->t('An error occurred during processing'),
       'finished' => '\Drupal\node_export\NodeImport::nodeImportFinishedCallback',
     ];
     foreach ($nodes as $node) {
@@ -69,7 +69,7 @@ class NodeImportFile extends FormBase {
       ];
     }
     batch_set($batch);
-    $this->messenger()->addStatus(t('Node has been imported succesfully.'));
+    $this->messenger()->addStatus($this->t('Node has been imported succesfully.'));
   }
 
 }

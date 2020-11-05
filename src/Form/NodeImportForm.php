@@ -26,14 +26,14 @@ class NodeImportForm extends FormBase {
       '#title' => 'Exported Code',
       '#default_value' => '',
       '#rows' => 15,
-      '#description' => t('Paste the code of a node export here and check that new nodes are created or not after clicking on content.'),
+      '#description' => $this->t('Paste the code of a node export here and check that new nodes are created or not after clicking on content.'),
       '#wysiwyg' => FALSE,
       '#required' => TRUE,
     ];
     $form['actions'] = ['#type' => 'actions'];
     $form['actions']['submit'] = [
       '#type' => 'submit',
-      '#value' => t('Import'),
+      '#value' => $this->t('Import'),
     ];
     return $form;
   }
@@ -52,11 +52,11 @@ class NodeImportForm extends FormBase {
     $json = $form_state->getValue('paste');
     $nodes = json_decode($json, TRUE);
     $batch = [
-      'title' => t('Importing Nodes...'),
+      'title' => $this->t('Importing Nodes...'),
       'operations' => [],
-      'init_message' => t('Imporitng'),
-      'progress_message' => t('Processed @current out of @total.'),
-      'error_message' => t('An error occurred during processing'),
+      'init_message' => $this->t('Imporitng'),
+      'progress_message' => $this->t('Processed @current out of @total.'),
+      'error_message' => $this->t('An error occurred during processing'),
       'finished' => '\Drupal\node_export\NodeImport::nodeImportFinishedCallback',
     ];
     foreach ($nodes as $node) {
@@ -66,7 +66,7 @@ class NodeImportForm extends FormBase {
       ];
     }
     batch_set($batch);
-    $this->messenger()->addStatus(t('Node has been imported succesfully.'));
+    $this->messenger()->addStatus($this->t('Node has been imported succesfully.'));
   }
 
 }
