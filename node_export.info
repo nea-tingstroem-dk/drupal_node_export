@@ -6,3 +6,7 @@ package = "Node export"
 configure = admin/config/content/node_export
 files[]=views/views_handler_field_node_link_export.inc
 files[]=node_export.test
+
+version = "3.x-dev"
+core = "7.x"
+project = "Node export"
