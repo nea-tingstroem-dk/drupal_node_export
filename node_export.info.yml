@@ -2,7 +2,7 @@ name: Node Export
 type: module
 description: 'Allows users to export content and then import into another Drupal installation.'
 core: 8.x
-core_version_requirement: ^8 || ^9 || ^10
+core_version_requirement: ">=10.2"
 configure: node_export.config
 dependencies:
   - drupal:action
