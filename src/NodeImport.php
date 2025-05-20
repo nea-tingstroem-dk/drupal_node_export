@@ -69,6 +69,7 @@ class NodeImport {
     $config = \Drupal::config('node_export.settings');
     $operation = $config->get('node_export_import');
     $id = $fieldValues['nid'][0]['value'];
+    $uuid = $fieldValues['uuid'][0]['value'];
 
     unset($fieldValues['nid']);
     unset($fieldValues['vid']);
@@ -82,12 +83,17 @@ class NodeImport {
       case 'replace':
         $newNode = Node::load($id);
         if ($newNode) {
-          foreach ($fieldValues as $field => $values) {
-            $newNode->set($field, $values);
+
+          if ($newNode->uuid() === $uuid) {
+            foreach ($fieldValues as $field => $values) {
+              $newNode->set($field, $values);
+            }
+            $newNode->setNewRevision(TRUE);
+            $newNode->setRevisionCreationTime(\Drupal::time()->getRequestTime());
+            $newNode->setRevisionUserId($fieldValues['uid'][0]['target_id']);
+          } else {
+            return FALSE;
           }
-          $newNode->setNewRevision(TRUE);
-          $newNode->setRevisionCreationTime(\Drupal::time()->getRequestTime());
-          $newNode->setRevisionUserId($fieldValues['uid'][0]['target_id']);
         }
         else {
           $newNode = Node::create($fieldValues);
