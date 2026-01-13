@@ -45,7 +45,7 @@ class NodeImportFile extends FormBase {
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
     // $json = $form_state->getValue('paste');.
-    $validators = ['file_validate_extensions' => ['json']];
+    $validators = ['FileExtension' => ['extensions' => 'json']];
     $file = file_save_upload('myfile', $validators, FALSE, 0);
     if (!$file) {
       return;
@@ -57,7 +57,7 @@ class NodeImportFile extends FormBase {
     $batch = [
       'title' => $this->t('Importing Nodes...'),
       'operations' => [],
-      'init_message' => $this->t('Imporitng'),
+      'init_message' => $this->t('Importing'),
       'progress_message' => $this->t('Processed @current out of @total.'),
       'error_message' => $this->t('An error occurred during processing'),
       'finished' => '\Drupal\node_export\NodeImport::nodeImportFinishedCallback',
